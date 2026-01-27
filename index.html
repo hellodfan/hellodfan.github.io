@@ -10,7 +10,7 @@
   document.addEventListener("DOMContentLoaded", function() {
     const items = document.querySelectorAll(".paper-item");
     items.forEach((item, index) => {
-      if (index >= 11) {
+      if (index >= 18) {
         item.style.display = "none";
       }
     });
@@ -423,6 +423,78 @@
   <div class="news">
     <h2>News</h2>
 
+
+
+
+
+    
+          <div class="paper-item">
+      <img src="assets/koala.png" class="news-icon" alt="News icon">
+      <div class="news-date">[2026–1]</div>
+      <div class="news-content">
+        <span class="paper-count one">1 paper (as Co-First*) </span> has been accepted for 
+        <span class="venue">ICLR 2026</span>.
+      </div>
+    </div>
+
+
+    
+
+
+        <div class="paper-item">
+      <img src="assets/kangaroo.png" class="news-icon" alt="News icon">
+      <div class="news-date">[2026–1]</div>
+      <div class="news-content">
+        <span class="paper-count one">1 paper (as Corr*)</span> has been accepted for 
+        <span class="venue">PR (IF: 7.5) </span>.<br>       
+      </div>
+    </div>
+
+
+
+      <div class="paper-item">
+      <img src="assets/kangaroo.png" class="news-icon" alt="News icon">
+      <div class="news-date">[2026–1]</div>
+      <div class="news-content">
+        <span class="paper-count one">1 paper (as Corr*)</span> has been accepted for 
+        <span class="venue">ACM TOMM (IF: 5.2, CCF-B) </span>.<br>       
+      </div>
+    </div>
+
+
+
+          <div class="paper-item">
+      <img src="assets/koala.png" class="news-icon" alt="News icon">
+      <div class="news-date">[2026–1]</div>
+      <div class="news-content">
+        <span class="paper-count one">1 paper (as Corr*) </span> has been accepted for 
+        <span class="venue">ICASSP 2026 (CCF-B)</span>.
+      </div>
+    </div>
+
+
+
+      <div class="paper-item">
+      <img src="assets/kangaroo.png" class="news-icon" alt="News icon">
+      <div class="news-date">[2025–12]</div>
+      <div class="news-content">
+        <span class="paper-count one">1 paper (as Corr*)</span> has been accepted for 
+        <span class="venue">ISPRS Journal of Photogrammetry and Remote Sensing (IF: 12.2) </span>.<br>       
+      </div>
+    </div>
+
+
+
+      <div class="paper-item">
+      <img src="assets/kangaroo.png" class="news-icon" alt="News icon">
+      <div class="news-date">[2025–12]</div>
+      <div class="news-content">
+        <span class="paper-count one">1 paper</span> has been accepted for 
+        <span class="venue">Imaging Neuroscience</span>. <br>       
+      </div>
+    </div>
+
+
       <div class="paper-item">
       <img src="assets/koala.png" class="news-icon" alt="News icon">
       <div class="news-date">[2025–11]</div>
@@ -679,6 +751,33 @@
   <h2>Publications</h2>
 <h3>(+ Equal Contribution, * Corresponding Author)</h3>
 <h3>2025 </h3>
+
+<div class="paper">
+<img src="assets/aaai26-fcbm.png" alt="Preview" class="thumbnail" onclick="openLightbox(this.src)">
+ <div class="paper-content">
+    <div class="title">Flexible Concept Bottleneck Model
+    </div>
+    <div class="pub-meta">
+      Xingbo Du, Qiantong Dou, <strong>Lei Fan</strong>, Rui Zhang
+    </div>
+    <div class="conference">AAAI Conference on Artificial Intelligence (AAAI), 2026
+    </div>
+    <div class="links">
+      <a href="https://arxiv.org/abs/2511.06678">[ArXiv]</a>
+      <a href="https://github.com/deepopo/FCBM">[Code]</a>
+    </div>
+    <div class="tags">
+      <span class="tag ccf-a">CCF-A</span>
+      <span class="tag core-a">A* (Australian Core)</span>
+    </div>
+  </div>
+</div>
+
+<div id="lightbox" class="lightbox" onclick="closeLightbox()">
+  <img id="lightbox-img" src="assets/aaai26-fcbm.png">
+</div>
+
+
 
 
 <div class="paper journal-paper">
@@ -1529,8 +1628,16 @@
   <h2>Activities</h2>
 
   <ul>
+
+    <li>Serving as <strong>Area Chair</strong>:
+      <ul>
+        <li>ICASSP26(20)</li>
+      </ul>
+    </li>
+
     <li>Serving as <strong>Guest Editor</strong>:
       <ul>
+        <li><a href="https://www.mdpi.com/journal/algorithms/special_issues/B482XI21QQ">Algorithms</a></li>
         <li><a href="https://www.frontiersin.org/research-topics/73803/agentic-ai-and-large-language-models-for-radiology">Frontiers in Radiology</a></li>
         <li><a href="https://www.frontiersin.org/research-topics/65822/high-order-correlation-mining-in-medical-applications">Frontiers in Medicine & Frontiers in Digital Health</a></li>
       </ul>
@@ -1540,40 +1647,55 @@
       <ul>
         <li><span class="subhead">Conference:</span>
           <ul>
-            <li>CVPR25(3)/24(2)/23(4), ICCV25(4)/23(3), NeurIPS25(2), ECCV24(4), AAAI26(6)</li>
-            <li>MICCAI25(5)/24(4)/23(6), ECAI23(2), BIBM25(8)/24(5), ICRA23(1), ICME25(5), ICASSP25(3)</li>
-            <li>ISBI25(5)/24(1)/23(1), PRICAI23(3), IJCNN23(5), KR24(2)</li>
+            <li>CVPR26(3)/25(3)/24(2)/23(4), ICCV25(4)/23(3), NeurIPS25(2), ECCV24(4), AAAI26(6)</li>
+            <li>MICCAI25(5)/24(4)/23(6), ECAI23(2), BIBM25(8)/24(5), ICRA23(1), ICME26(5)/25(5), ICASSP26(18)/25(3)</li>
+            <li>ISBI26(9)/25(5)/24(1)/23(1), PRICAI23(3), IJCNN23(5), KR24(2)</li>
             <li> ICAconf (6)</li>
           </ul>
         </li>
         <li><span class="subhead">Journal:</span>
           <ul>                       
+            <li>Alzheimer's & Dementia: Diagnosis, Assessment & Disease Monitoring (1) </li>
+            <li>Briefings in Bioinformatics (1) </li>
+            <li>Biomedical Signal Processing and Control (1)</li>
             <li>Chemical and Biological Technologies in Agriculture (1)</li>
             <li>Chemometrics and Intelligent Laboratory Systems (1)</li>            
-            <li>Engineering Applications of Artificial Intelligence (1)</li>
+            <li>Complex System Modeling and Simulation (1)</li>
+            <li>Engineering Applications of Artificial Intelligence (3)</li>
             <li>Frontiers in Radiology (1)</li>
             <li>Frontiers In Digital Health (1)</li>  
+            <li>IEEE Transactions on Automation Science and Engineering (1) </li>
             <li>IEEE Transactions on Circuits and Systems for Video Technology (1)</li>
             <li>IEEE Transactions on Image Processing (2)</li>
-            <li>IEEE Transactions on Medical Imaging (5)</li>
+            <li>IEEE Transactions on Medical Imaging (6)</li>
             <li>IEEE Transactions on Intelligent Transportation Systems (1)</li>
             <li>IEEE Journal of Biomedical and Health Informatics (2)</li>
             <li>IEEE ACCESS (27)</li>
             <li>IET Image Processing (5)</li>
-            <li>Information Processing and Management (1)</li>
+            <li>Information Processing and Management (2)</li>
+            <li>Information Fusion (3)</li>
+            <li>Information Sciences (1)</li>
             <li>International Journal of Computer Applications in Technology (1)</li>
+            <li>Journal of Biomedical Informatics (1)</li>
             <li>Journal of Field Robotics (1)</li>
+            <li>Journal of King Saud University - Computer and Information Sciences (1)</li>
             <li>Journal of Supercomputing (1)</li>
             <li>Journal of Real-Time Image Processing (2)</li>
-            <li>Knowledge-based System (11)</li>
-            <li>Measurement (1)</li>
+            <li>Knowledge-based System (14)</li>
+            <li>Medical Image Analysis (1)</li>
+            <li>Measurement (2)</li>
             <li>Neural Networks (1)</li>
-            <li>Pattern Recognition (3)</li>
+            <li>Neurocomputing (1)</li>
+            <li>Pattern Recognition (5)</li>
+            <li>Results in Engineering (1)</li>
             <li>Processes (1)</li>
             <li>Rice Science (1)</li>
             <li>Reliability Engineering & System Safety (1)</li>
             <li>Scientific Reports (7)</li>
-            <li>Scientific Data (1)</li>  
+            <li>Scientific Data (1)</li>
+            <li>Sensors (1)</li>  
+            <li>The Visual Computer (1)</li>
+            <li>Vietnam Journal of Science, Technology and Engineering (1)</li>
             <li>Vicinagearth (1)</li>
             
           </ul>
