@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+  <defs>
+    <clipPath id="right"><rect x="256" y="0" width="256" height="512"/></clipPath>
+    <g id="trophy">
+      <path d="M128 96H84c-22 0-36 14-36 36 0 74 52 118 96 130" fill="none" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M384 96h44c22 0 36 14 36 36 0 74-52 118-96 130" fill="none" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M120 60h272v142c0 78-60 140-136 140s-136-62-136-140z" stroke="none"/>
+      <rect x="226" y="336" width="60" height="62" stroke="none"/>
+      <rect x="168" y="392" width="176" height="38" rx="10" stroke="none"/>
+      <rect x="132" y="426" width="248" height="46" rx="12" stroke="none"/>
+    </g>
+  </defs>
+  <use xlink:href="#trophy" fill="#ffc41a" stroke="#ffc41a"/>
+  <use xlink:href="#trophy" fill="#f29a00" stroke="#f29a00" clip-path="url(#right)"/>
+  <polygon fill="#fff3bf" points="256,120 269.5,157.4 309.3,158.7 277.9,183.1 288.9,221.3 256,199 223.1,221.3 234.1,183.1 202.7,158.7 242.5,157.4"/>
+</svg>

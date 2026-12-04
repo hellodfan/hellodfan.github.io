@@ -204,6 +204,118 @@
 .core-a { background-color: #2ecc71; }    /* 绿色 */
 .core-b { background-color: #d293df; }    /* 紫色 */
 
+.award { background-color: #d98e04; }     /* 金色：奖项 */
+
+/* ===== Best Paper Award 特效 ===== */
+
+/* 卡片上的奖项标签：金色渐变 + 流光扫过 */
+.tag.award {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ffc41a, #e08e00);
+  box-shadow: 0 0 6px rgba(245, 184, 0, 0.75);
+}
+.tag.award::after {
+  content: "";
+  position: absolute;
+  top: 0; left: -80%;
+  width: 50%; height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.85), transparent);
+  transform: skewX(-20deg);
+  animation: award-sweep 2.8s ease-in-out infinite;
+}
+
+/* 获奖论文卡片：金色边线 + 微光 */
+.paper.award-paper {
+  border-left: 4px solid #f5b800;
+  box-shadow: 0 0 0 1px rgba(245, 184, 0, 0.35), 0 4px 16px rgba(245, 184, 0, 0.28);
+}
+
+/* News 里的获奖条目：金色底 + 微光 + 流光扫过 */
+.paper-item.award-item {
+  position: relative;
+  overflow: hidden;
+  padding: 8px 12px 8px 8px;
+  margin: 6px 0 10px;
+  border-radius: 8px;
+  border-left: 4px solid #f5b800;
+  background: linear-gradient(90deg, #fff4cc 0%, #fffaea 55%, #ffffff 100%);
+  box-shadow: 0 0 0 1px rgba(245, 184, 0, 0.3), 0 3px 14px rgba(245, 184, 0, 0.3);
+}
+.paper-item.award-item::after {
+  content: "";
+  position: absolute;
+  top: 0; left: -60%;
+  width: 35%; height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+  transform: skewX(-20deg);
+  animation: award-sweep 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.award-item .news-date { margin-right: 6px; }
+
+/* 奖杯：放大 + 发光 + 周期性弹跳 */
+.award-item .news-icon {
+  width: 30px;
+  height: 30px;
+  margin-right: 6px;
+  transform-origin: 50% 90%;
+  filter: drop-shadow(0 0 5px rgba(255, 196, 26, 0.95));
+  animation: trophy-pop 2.6s ease-in-out infinite;
+}
+
+/* "Best Paper Award" 字样：金色流光 + 两侧闪烁星星 */
+.award-badge { white-space: nowrap; }
+.award-badge::before,
+.award-badge::after {
+  content: "✨";
+  display: inline-block;
+  animation: award-twinkle 1.8s ease-in-out infinite;
+}
+.award-badge::before { margin-right: 4px; animation-delay: 0.9s; }
+.award-badge::after  { margin-left: 4px; }
+.award-text {
+  font-weight: 800;
+  color: #c77700;
+  background: linear-gradient(90deg, #b45f06 0%, #e69500 25%, #ffc21f 50%, #e69500 75%, #b45f06 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: award-shine 2.4s linear infinite;
+}
+
+@keyframes award-sweep {
+  0%, 50% { left: -80%; }
+  100%    { left: 140%; }
+}
+@keyframes award-shine {
+  to { background-position: 200% center; }
+}
+@keyframes trophy-pop {
+  0%, 55%, 100% { transform: translateY(0) rotate(0) scale(1); }
+  10% { transform: translateY(-4px) rotate(-10deg) scale(1.15); }
+  25% { transform: translateY(0) rotate(8deg) scale(1.15); }
+  40% { transform: translateY(-2px) rotate(-4deg) scale(1.08); }
+}
+@keyframes award-twinkle {
+  0%, 100% { opacity: 0.2; transform: scale(0.7) rotate(0deg); }
+  50%      { opacity: 1;   transform: scale(1.25) rotate(25deg); }
+}
+
+/* 系统设置了"减少动态效果"时关闭动画 */
+@media (prefers-reduced-motion: reduce) {
+  .paper-item.award-item::after,
+  .tag.award::after,
+  .award-item .news-icon,
+  .award-badge::before,
+  .award-badge::after,
+  .award-text { animation: none; }
+  .award-badge::before,
+  .award-badge::after { opacity: 1; }
+}
+
 .thumbnail {
   cursor: zoom-in;
   width: 160px;
@@ -435,10 +547,26 @@
     <h2>News</h2>
 
     <div class="paper-item">
+      <img src="assets/kangaroo.png" class="news-icon" alt="News icon">
+      <div class="news-date">[2026–12]</div>
+      <div class="news-content">
+        <span class="paper-count three">3 papers</span> have been accepted, <span class="vchunk-1">1 in <span class="venue">IEEE TIFS</span> (Co-First*)</span>, <span class="vchunk-2">1 in <span class="venue">MedIA</span> (Co-First)</span>, <span class="vchunk-3">1 in <span class="venue">AAAI 2027</span> (Co-Corr*)</span>.
+      </div>
+    </div>
+
+    <div class="paper-item award-item">
+      <img src="assets/award.svg" class="news-icon" alt="Award icon">
+      <div class="news-date">[2026–11]</div>
+      <div class="news-content">
+        Our paper <a href="https://dl.acm.org/doi/abs/10.1145/3767308.3834963" target="_blank">MQ-Depth</a> has received the <span class="award-badge"><span class="award-text">Best Paper Award</span></span> at <span class="vchunk-1"><span class="venue">ACM MM 2026</span></span>!
+      </div>
+    </div>
+
+    <div class="paper-item">
       <img src="assets/koala.png" class="news-icon" alt="News icon">
       <div class="news-date">[2026–9]</div>
       <div class="news-content">
-        <span class="paper-count one">1 paper</span> has been accepted in <span class="vchunk-1"><span class="venue">NeurIPS 2026</span> (Co-First*)</span>.
+        <span class="paper-count one">1 paper</span> has been accepted in <span class="vchunk-1"><span class="venue">NeurIPS 2026</span></span>.
       </div>
     </div>
 
@@ -692,7 +820,82 @@
 
     <h2>Publications</h2>
 <h3>(+ Equal Contribution, * Corresponding Author)</h3>
+<h3>2027 </h3>
+
+
+<div class="paper">
+<img src="assets/AAAI27-VISTA.png" alt="Preview" class="thumbnail" onclick="openLightbox(this.src)">
+ <div class="paper-content">
+    <div class="title">VISTA: Visibility-Informed State Token Augmentation for Target Invisibility
+    </div>
+    <div class="pub-meta">
+      Xue Li(*Corr), Shibo Sun, Guowen Liu, Donglin Di, Dechen Zhan, Lanshun Nie, <strong>Lei Fan(*Corr)</strong>
+    </div>
+    <div class="conference">AAAI Conference on Artificial Intelligence (AAAI), 2027
+    </div>
+    <div class="links">
+      <a href="https://openreview.net/forum?id=WkG6z0kI74">[Paper]</a>
+    </div>
+    <div class="tags">
+      <span class="tag ccf-a">CCF-A</span>
+      <span class="tag core-a">A* (Australian Core)</span>
+    </div>
+  </div>
+</div>
+
+<div id="lightbox" class="lightbox" onclick="closeLightbox()">
+  <img id="lightbox-img" src="assets/AAAI27-VISTA.png">
+</div>
+
+
 <h3>2026 </h3>
+
+
+<div class="paper journal-paper">
+<img src="assets/TIFS26-UniD2.png" alt="Preview" class="thumbnail" onclick="openLightbox(this.src)">
+ <div class="paper-content">
+    <div class="title">Towards Unified Forgery-Agnostic Deepfake Detection via Hyperspherical Characteristic Functions
+    </div>
+    <div class="pub-meta">
+      Ningning Han<sup>+</sup>, <strong>Lei Fan<sup>+</sup>(*Corr)</strong>, Xingbo Du, Jia Guo, Donglin Di, Yang Song, Siyang Lu, Tonghua Su(*Corr)
+    </div>
+    <div class="conference">IEEE Transactions on Information Forensics and Security (TIFS), 2026
+    </div>
+    <div class="links">
+    </div>
+    <div class="tags">
+      <span class="tag ccf-a">中科院一区 (IF:8.7, JCR:Q1)</span>
+      <span class="tag ccf-a">CCF-A</span>
+    </div>
+  </div>
+</div>
+
+<div id="lightbox" class="lightbox" onclick="closeLightbox()">
+  <img id="lightbox-img" src="assets/TIFS26-UniD2.png">
+</div>
+
+
+<div class="paper journal-paper">
+<img src="assets/MedIA26-GABI.png" alt="Preview" class="thumbnail" onclick="openLightbox(this.src)">
+ <div class="paper-content">
+    <div class="title">Vision-Language-Guided Granularity Alignment and Balanced Fusion for Multimodal Brain Data
+    </div>
+    <div class="pub-meta">
+      Yinuo Zhang<sup>+</sup>, <strong>Lei Fan<sup>+</sup></strong>, Zhulin Tao(*Corr), Donglin Di, Libiao Jin, Yang Song, Sidong Liu, Cong Cong(*Corr)
+    </div>
+    <div class="conference">Medical Image Analysis (MedIA), 2026
+    </div>
+    <div class="links">
+    </div>
+    <div class="tags">
+      <span class="tag ccf-a">中科院一区 (IF:14.0, JCR:Q1)</span>
+    </div>
+  </div>
+</div>
+
+<div id="lightbox" class="lightbox" onclick="closeLightbox()">
+  <img id="lightbox-img" src="assets/MedIA26-GABI.png">
+</div>
 
 
 <div class="paper journal-paper">
@@ -859,7 +1062,7 @@
     <div class="title">Test-Time Prompt-Agnostic Decomposition
     </div>
     <div class="pub-meta">
-      Junze Wang<sup>+</sup>, <strong>Lei Fan<sup>+</sup></strong>, Dezheng Zhang, Donglin Di, Yang Song, Sidong Liu, Cong Cong*
+      Junze Wang, <strong>Lei Fan</strong>, Dezheng Zhang, Donglin Di, Yang Song, Sidong Liu, Cong Cong*
     </div>
     <div class="conference">Conference on Neural Information Processing Systems (NeurIPS), 2026
     </div>
@@ -875,6 +1078,32 @@
 
 <div id="lightbox" class="lightbox" onclick="closeLightbox()">
   <img id="lightbox-img" src="assets/nips26-tpd.png">
+</div>
+
+
+<div class="paper award-paper">
+<img src="assets/mm26-mqdepth.png" alt="Preview" class="thumbnail" onclick="openLightbox(this.src)">
+ <div class="paper-content">
+    <div class="title">MQ-Depth: Generative Monocular Metric Depth Estimation with Meta-Queries
+    </div>
+    <div class="pub-meta">
+      Haotian Ling, Baorui Ma, Zequn Chen, Donglin Di, <strong>Lei Fan</strong>, Xun Yang
+    </div>
+    <div class="conference">ACM International Conference on Multimedia (ACM MM), 2026
+    </div>
+    <div class="links">
+      <a href="https://openreview.net/forum?id=2e0433Yysr">[Paper]</a>
+    </div>
+    <div class="tags">
+      <span class="tag award">🏆 Best Paper Award</span>
+      <span class="tag ccf-a">CCF-A</span>
+      <span class="tag core-a">A* (Australian Core)</span>
+    </div>
+  </div>
+</div>
+
+<div id="lightbox" class="lightbox" onclick="closeLightbox()">
+  <img id="lightbox-img" src="assets/mm26-mqdepth.png">
 </div>
 
 
@@ -1808,7 +2037,7 @@
         <li><span class="subhead">Conference:</span>
           <ul>
             <li>CVPR26(3)/25(3)/24(2)/23(4), ICCV25(4)/23(3), NeurIPS25(2), ICML26(7), ICLR27(5), ECCV26(4)/24(4), AAAI27(6)/26(6), MM26(5)</li>
-            <li>MICCAI25(5)/24(4)/23(6), EMNLP (3), ECAI23(2), BIBM25(8)/24(5), ICRA23(1), ICME26(5)/25(5), ICASSP26(18)/25(3)</li>
+            <li>MICCAI25(5)/24(4)/23(6), EMNLP26(4)/(3), ECAI23(2), BIBM25(8)/24(5), ICRA23(1), ICME26(5)/25(5), ICASSP26(18)/25(3)</li>
             <li>ISBI26(9)/25(5)/24(1)/23(1), BMVC (3), WACV27(4), PRICAI23(3), IJCNN23(5), KR24(2)</li>
             <li> ICAconf (6)</li>
           </ul>
@@ -1831,26 +2060,29 @@
             <li>Computer Vision and Image Understanding (1)</li>
             <li>Computers and Electrical Engineering (1)</li>
             <li>Computers and Electronics in Agriculture (1)</li>
+            <li>Discover Artificial Intelligence (1)</li>
+            <li>Discover Computing (1)</li>
             <li>Engineering Applications of Artificial Intelligence (10)</li>
             <li>Expert Systems With Applications (6)</li>
             <li>Electric Power Systems Research (1)</li>
+            <li>Electronics (1)</li>
             <li>Frontiers in Radiology (1)</li>
             <li>Frontiers In Digital Health (1)</li>  
-            <li>IEEE Transactions on Affective Computing (1)</li>
+            <li>IEEE Transactions on Affective Computing (2)</li>
             <li>IEEE Transactions on Automation Science and Engineering (2) </li>
             <li>IEEE Transactions on Circuits and Systems for Video Technology (3)</li>
             <li>IEEE Transactions on Cybernetics (2)</li>
             <li>IEEE Transactions on Consumer Electronics (2)</li>
             <li>IEEE Transactions on Emerging Topics in Computational Intelligence (1)</li>
             <li>IEEE Transactions on Image Processing (2)</li>
-            <li>IEEE Transactions on Medical Imaging (13)</li>
+            <li>IEEE Transactions on Medical Imaging (14)</li>
             <li>IEEE Transactions on Multimedia (4)</li>
             <li>IEEE Transactions on Intelligent Transportation Systems (1)</li>
             <li>IEEE Transactions on Industrial Informatics (3)</li>
             <li>IEEE Transactions on Geoscience and Remote Sensing (3)</li>
             <li>IEEE Transactions on Systems, Man and Cybernetics: Systems (5)</li>
             <li>IEEE Transactions on Vehicular Technology (1)</li>
-            <li>IEEE Journal of Biomedical and Health Informatics (8)</li>
+            <li>IEEE Journal of Biomedical and Health Informatics (11)</li>
             <li>IEEE ACCESS (27)</li>
             <li>IEEE Sensors Journal (1)</li>
             <li>IET Image Processing (5)</li>
@@ -1860,11 +2092,14 @@
             <li>Information Sciences (2)</li>
             <li>International Journal of Computer Vision (1)</li>
             <li>International Journal of Computer Applications in Technology (1)</li>
+            <li>International Journal of Digital Earth (1)</li>
+            <li>International Journal of Imaging Systems and Technology (1)</li>
             <li>International Journal of Knowledge-Based and Intelligent Engineering Systems (1)</li>
             <li>International Dental Journal (1)</li>
             <li>Internet of Things (2)</li>
             <li>ISPRS Journal of Photogrammetry and Remote Sensing (3)</li>
             <li>Journal of Biomedical Informatics (1)</li>
+            <li>Journal of Computational Science (1)</li>
             <li>Journal of Field Robotics (1)</li>
             <li>Journal of Information Security and Applications (1)</li>
             <li>Journal of King Saud University - Computer and Information Sciences (2)</li>
@@ -1872,14 +2107,14 @@
             <li>Journal of Supercomputing (1)</li>
             <li>Journal of Real-Time Image Processing (2)</li>
             <li>Journal of Stored Products Research (1)</li>
-            <li>Knowledge-based System (21)</li>
+            <li>Knowledge-based System (22)</li>
             <li>Machines (1)</li>
-            <li>Medical Image Analysis (7)</li>
+            <li>Medical Image Analysis (8)</li>
             <li>Measurement (3)</li>
             <li>Neural Networks (8)</li>
             <li>Neurocomputing (14)</li>
             <li>npj Heritage Science (2)</li>
-            <li>Pattern Recognition (20)</li>
+            <li>Pattern Recognition (23)</li>
             <li>PLOS One (1)</li>
             <li>Results in Engineering (1)</li>
             <li>Robotics and Autonomous Systems (1)</li>
@@ -1891,7 +2126,8 @@
             <li>Signal Processing: Image Communication (2)</li>
             <li>Signal, Image and Video Processing (1)</li>
             <li>Sensors (1)</li>  
-            <li>The Visual Computer (2)</li>
+            <li>Sustainable Computing: Informatics and Systems (1)</li>
+            <li>The Visual Computer (3)</li>
             <li>The European Physical Journal Plus (1)</li>
             <li>Vietnam Journal of Science, Technology and Engineering (1)</li>
             <li>Vicinagearth (1)</li>
